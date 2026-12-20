@@ -59,6 +59,23 @@ textarea{font-size:15px!important;line-height:1.7}
  .wa{bottom:78px}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2979342652466296');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name: 'SPACEMODE Sportswear', content_type: 'product'});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2979342652466296&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <div class="top" data-i="top">🔥 تخفيضات SPACEMODE — أفضل جودة وسعر في الجزائر 🔥</div>
@@ -218,6 +235,9 @@ wilayaSelect.addEventListener("change",()=>{updateCommunes();refreshOrderLink();
   alert(current==="ar"?"يرجى إدخال رقم هاتف جزائري صحيح يبدأ بـ 05 أو 06 أو 07.":"Veuillez saisir un numéro mobile algérien valide (05, 06, 07 ou +213).");
   return;
  }
+ if(typeof fbq==="function"){
+  fbq('track', 'InitiateCheckout', {content_name:'SPACEMODE Sportswear', content_type:'product', num_items:selectedColors.length});
+ }
  const original=button.textContent;
  button.disabled=true;
  button.textContent=current==="ar"?"جارٍ إرسال الطلب...":"Envoi de la commande...";
@@ -239,6 +259,9 @@ wilayaSelect.addEventListener("change",()=>{updateCommunes();refreshOrderLink();
     return;
    }
    throw new Error(result.error||"Request failed");
+  }
+  if(typeof fbq==="function"){
+   fbq('track', 'Lead', {content_name:'SPACEMODE order', currency:'DZD', value:Number(result.total)||0}, {eventID:String(result.reference||("spacemode-"+Date.now()))});
   }
   alert(current==="ar"?"تم استلام طلبك بنجاح!\nرقم الطلب: "+result.reference+"\nالمجموع: "+result.total+" دج\nسنتواصل معك لتأكيد الطلب.":"Votre commande a bien été reçue !\nRéférence : "+result.reference+"\nTotal : "+result.total+" DA\nNous vous contacterons pour la confirmer.");
  }catch(error){
