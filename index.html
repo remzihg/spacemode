@@ -43,64 +43,64 @@ fetch("https://syscli.github.io/algeria/api/v1/communes.json").then(r=>r.json())
 const deliveryType=document.getElementById("deliveryType");
 const officeAddress=document.getElementById("officeAddress"),officeAddressWrap=document.getElementById("officeAddressWrap"),officeMapLink=document.getElementById("officeMapLink");
 const deliveryOffices=[
-["01","أدرار","Adrar","وسط المدينة، بجانب متجر الحاج قريفة القديم، مقابل المركز التجاري، حي الحطابة","0550602181 / 0561623531","https://maps.app.goo.gl/ZMMcX4sDnXLGKsKj8","noest"]
-["02","الشلف","Chlef","بعد المتحف بـ30 متراً، خلف شركة توزيع المياه، الشلف","0770353151","https://maps.app.goo.gl/fN9RvUGnSLXSEAum6?g_st=ac","packers"]
-["03","الأغواط","Laghouat","حي الوئام، اتجاه الطفولة المسعفة، مقابل حمام الأندلس","0550373889","https://maps.app.goo.gl/5nw3477HBRa8LQ517?g_st=ac","packers"]
-["04","أم البواقي","Oum El Bouaghi","تحت الجمارك بالقرب من عيادة نوميديا","0770041985","https://maps.app.goo.gl/9tP5meEzMg3NfKUd6","packers"]
-["05","باتنة","Batna","حي المجاهدين، 800 مسكن، رقم B4، باتنة","0770256543","https://maps.app.goo.gl/BZ3s9q54wXQNecGL8","packers"]
-["06","بجاية","Bejaia","بجاية، مقابل Rose & Bleu","0779678690","https://maps.app.goo.gl/WTP4rtK7rH9sXjZq6?g_st=awb","manimed"]
-["07","بسكرة","Biskra","حي 726 مسكن، مقابل مسجد السنة وبجانب مكتب البريد","0554628728","https://maps.app.goo.gl/vakKTyWYb4w6aJ1P7?g_st=ac","packers"]
-["08","بشار","Bechar","حي 600 مسكن بجانب عيادة الأسنان Douli","0656940695","https://maps.app.goo.gl/VbCUfhb2oAtWHFc56?g_st=ac","packers"]
-["09","البليدة","Blida","11 rue Kritli, Bab Al Dzair, Blida","0563000993","https://maps.app.goo.gl/dGcHwhJwJK7FG5ur6","packers"]
-["10","البويرة","Bouira","حي عمار خوجة، طريق عين الترك، ولاية البويرة","0794979723","https://maps.app.goo.gl/oFhWf7KxMzEngZWi6","tikjda"]
-["11","تمنراست","Tamanrasset","7FJ7RG2F+85","0770127283 / 0770749607 / 0770820674","https://maps.app.goo.gl/N7wc68XVvr5za48Q9","noest"]
-["12","تبسة — وسط المدينة","Tebessa — Centre","طريق عنابة بجانب خيري فاست فود، مقابل بارك يحي طرابلسي","0696819588 / 0770339928","https://maps.app.goo.gl/XscBidbLuWEmoCxV8?g_st=aw","cirta"]
-["12","تبسة — بئر العاتر","Tebessa — Bir El Ater","حي الجمارك، قسم 36، مجموعة ملكية 42، محل رقم 5، طريق الشريعة، بئر العاتر","0661768038","https://maps.app.goo.gl/Jn1Zf2TaakowaG9E9?g_st=ac","cirta"]
-["13","تلمسان","Tlemcen","Rue Derrar Abderahmane, à côté de la station d'essence de Sidi Said","0778174862","https://maps.app.goo.gl/cYvUxxKqES1kuDaJ7","rsd"]
-["14","تيارت","Tiaret","طريق الجامعة عند كاتريام (شرطة)، مقابل سوبرات اليسر، تيارت","0659588000","https://maps.app.goo.gl/WXbNNLT4frkzxr7S8","expedia"]
-["15","تيزي وزو","Tizi Ouzou","Cité 450 logements, nouvelle ville, en face de la salle des fêtes Lilya","0550429176 / 0561623528","https://maps.app.goo.gl/iiwNxS6CFr97CFbJ7?g_st=ac","noest"]
-["16","الجزائر العاصمة — عين النعجة","Alger — Ain Naadja","عين النعجة","0563000991","https://maps.app.goo.gl/99RDCNEjBAToLqTF6","packers"]
-["16","الجزائر العاصمة — الشراقة","Alger — Cheraga","الشراقة قرب CNEP","0563000992","https://maps.app.goo.gl/52hZivMd9Q2oMAZP7","packers"]
-["16","الجزائر العاصمة — برج الكيفان","Alger — Bordj El Kiffan","وسط برج الكيفان بجانب إقامة أزرو","0770736174","https://maps.app.goo.gl/qqJDmFbSmTrxRKDx6?g_st=ac","packers"]
-["17","الجلفة","Djelfa","حي بوتريفيس، طريق بوسعادة، مقابل عمارة الضمان الاجتماعي لحي الوئام، بجانب الدوار (الروتوند)","0770714573","https://maps.app.goo.gl/7TNqJZGNFebkz5fD7","manimed"]
-["18","جيجل","Jijel","Lotissement Cheriguene N°44, Jijel، مقابل الثكنة العسكرية","0794926743","https://maps.app.goo.gl/9YpusezggYmhbNik7","packers"]
-["19","سطيف — وسط المدينة","Setif — Centre","حي الهضاب قرب الجامعة، سطيف","0770250354","https://maps.app.goo.gl/1SD9xAVAy7kJCXJu6","packers"]
-["19","سطيف — العلمة","Setif — El Eulma","حي ضحوة سالم، عدل 2000 مسكن، العلمة","0556578559","https://maps.app.goo.gl/ZrwJQ6S7toAtTmig8","noest"]
-["20","سعيدة","Saida","Cité El Riad, en face de la Maison de l'environnement","0560421128 / 0550428481","https://maps.app.goo.gl/b1dH9rnWAtc2zdUHA?g_st=ac","packers"]
-["21","سكيكدة","Skikda","حي 500 مسكن بجانب مركز البريد 8 ماي، سكيكدة","0660331143","https://maps.app.goo.gl/Ci2jUmd8WpR6THtC7?g_st=ac","expedia"]
-["22","سيدي بلعباس","Sidi Bel Abbes","حي بن حمودة بجانب مسجد خالد بن الوليد، سيدي الجيلالي، سيدي بلعباس","0784790178 / 0541893522","https://maps.app.goo.gl/ZAVTAkjsEYoy5fCx6?g_st=ac","jo express"]
-["23","عنابة","Annaba","Cité 5 juillet 62, Les Hongrois, près de la polyclinique et de la mosquée","0550086166","https://maps.app.goo.gl/muVoB6v5LVue3hu88?g_st=ic","packers"]
-["24","قالمة","Guelma","حي محطة الحافلات (La Gare)، أسفل قاعة الحفلات معاوي، بجانب محل لوازم الصيد","0775041207","https://maps.app.goo.gl/HKhqWwFKQ5wfYQaT7","cirta"]
-["25","قسنطينة","Constantine","Ali Mendjli UV 02, bâtiment Demberi, près de Yes Mall (en face du château d'eau)","0775168505 / 0770960115","https://maps.app.goo.gl/nNZyXqaqW2gJHWaP8","packers"]
-["26","المدية","Medea","طريق كابيندا مقابل معهد التكوين المهني","0563000994","https://g.co/kgs/RC6MZ43","packers"]
-["27","مستغانم","Mostaganem","شمومة، مقابل الإقامة الجامعية هواري بومدين للبنات، بجانب قاعة الرياضة ومحل المنتجات الطبية","0656308672","https://maps.app.goo.gl/V5qUQWf4YBSF2ejw7","packers"]
-["28","المسيلة","M'Sila","حي الشيخ مقراني بجانب عيادة القلعة، المسيلة","0660025941","https://maps.app.goo.gl/ktuwwFganUX4ZW2P6","packers"]
-["29","معسكر","Mascara","معسكر، بجانب المحكمة الجديدة، فوق مطعم ومخبزة بن حوا","0660721005","https://maps.app.goo.gl/AmmTURTRGSMDE5yx7","packers"]
-["30","ورقلة","Ouargla","حي النصر (الخفجي)، خلف البلدية، ورقلة","0655386012","https://maps.app.goo.gl/9qs252cXusJDcTNu9?g_st=ac","pdex"]
-["31","وهران — بئر الجير","Oran — Bir El Djir","بئر الجير، وهران","0773148152 / 0659615460","https://maps.app.goo.gl/QMUWXV4vBH7jnLYq7","packers"]
-["32","البيض","El Bayadh","حي السعادة مقابل مسجد دار الصوف وحمام حليس","0673444871 / 0673278291","https://goo.gl/maps/fkUgf5Qngn7kEKYK8","dhd"]
-["33","إليزي","Illizi","بجانب مقر APC، مقابل الطبيب البيطري بوسط مدينة إليزي","0676086025","https://maps.app.goo.gl/r3Cbw4MnPwEV1oQA6","packers"]
-["34","برج بوعريريج","Bordj Bou Arreridj","حي 5 جويلية مقابل مركز تصفية الدم والاستعجالات الطبية","0670172130","https://maps.app.goo.gl/yvZXzuUudXGQKiV29","packers"]
-["35","بومرداس","Boumerdes","Coopérative 11 December, centre de Boumerdès","0563000996","https://maps.app.goo.gl/xxgwUkqomz59Ceyd8","noest"]
-["36","الطارف","El Tarf","حي ريتين خميس، بجانب الأمن الحضري الأول","0550522421 / 0550523464","https://maps.app.goo.gl/H5kAJ92tRLFddy5n7","dhd"]
-["37","تندوف","Tindouf","محل رقم 2، حي القصابي، قسم 23، رقم 122، بلدية تندوف","0670081307 / 0670058070","https://maps.app.goo.gl/SJxqEu3ryX8dsJdK6","expedia"]
-["38","تيسمسيلت","Tissemsilt","بجانب بنك التنمية ومركز البريد، حي الوئام","0770186120","https://maps.app.goo.gl/Fjamg9cdS1Y5emHV9","packers"]
-["39","الوادي","El Oued","طريق 19 مارس المؤدي إلى متوسطة محمود شريفي والسجل التجاري (طريق المحكمة)، مقابل غميمة للدهانات 1","0557126542","https://maps.app.goo.gl/PNCMNWtG7V5T49vZ8?g_st=ac","cirta"]
-["40","خنشلة","Khenchela","حي السعادة قرب مسجد خديجة أم المؤمنين","0770957960","https://maps.app.goo.gl/ha5uz4pj8TfmMU6z5?g_st=afm","packers"]
-["41","سوق أهراس","Souk Ahras","فيال دغمان فوق مسجد الأمان","0675565680","https://maps.app.goo.gl/FLjmRgdp7ru3f1618?g_st=ac","packers"]
-["42","تيبازة","Tipaza","Cité 1700 logements AADL, Tipaza","0563000995","https://maps.app.goo.gl/g5LswiaL3KKo7hJ38","packers"]
-["43","ميلة","Mila","فوق المحكمة، تحت ابتدائية بلعطار إبراهيم، ميلة","0551504928","https://maps.app.goo.gl/tBNPwwnGjDQyCXws5?g_st=ac","packers"]
-["44","عين الدفلى","Ain Defla","حي ناجم محمد، ليسكادرو مقابل وحدة مياه عين الدفلى","0770012849","https://maps.app.goo.gl/vEJFz9VaCrW2zQMW7?g_st=ac","packers"]
-["45","النعامة","Naama","حديقة فلسطين، المشرية، النعامة","0562600536 / 0663174239","https://maps.app.goo.gl/xFwqEM3hBq6AziGs6","imir"]
-["46","عين تموشنت","Ain Temouchent","Cité Tounsi, route du tribunal, Aïn Témouchent","0552377638","https://maps.app.goo.gl/uxgfxDTsVRuxj1Wr8","ti express"]
-["47","غرداية","Ghardaia","حي سيدي عباز خلف صيدلية قمبار","0541085363","https://maps.app.goo.gl/6JwcJi9q9u5ES2oA6?g_st=aw","kd express"]
-["48","غليزان","Relizane","Cité Berrezagua (village Brali), derrière la poste, près du laboratoire Benderdouche","0552422812","https://maps.app.goo.gl/otpHg5uFaKhdAVYH6","hkg"]
-["49","تيميمون","Timimoun","Cité Mahdjou, porte N°16، مقابل الملعب وSAA","0555518628","https://maps.app.goo.gl/9M2pEWAjDHAaUrKF8","noest"]
-["51","أولاد جلال","Ouled Djellal","بجانب سونلغاز أولاد جلال، اتجاه عيادة الدكتورة بدري زوجة حمريط","0770642352","https://maps.app.goo.gl/FEDatZ46h7ai3gM36?g_st=iw","Bureau mdz Ouled Djalal"]
-["52","بني عباس","Beni Abbes","حي 50 مسكن بجانب الولاية","0670029058","https://maps.app.goo.gl/p8MTrkRAa1msy4ag6?g_st=aw","noest"]
-["53","عين صالح","In Salah","Près de la Direction des travaux publics, en face de l'entrée du radar d'Algérie Télécom","0560362803","https://maps.app.goo.gl/E8boeiuC6jKRZr3f9","noest"]
-["55","تقرت","Touggourt","بجانب الاستعجالات القديمة سليمان عميرات، أمام مصحة الشفاء للدكتور الطبيب حسيني، حي محمد خميستي","0697138992","https://maps.google.com/?q=33.098801,6.060595","packers"]
-["58","المنيعة","El Meniaa","Rue de l’unité Africaine، بجانب مخبزة بوسعيد، على بعد 20 متراً من مسجد سعد بن أبي الوقاص","0770602445","https://maps.app.goo.gl/JN34ACNxT1jq1JZGA","noest"]
+["01","أدرار","Adrar","وسط المدينة، بجانب متجر الحاج قريفة القديم، مقابل المركز التجاري، حي الحطابة","0550602181 / 0561623531","https://maps.app.goo.gl/ZMMcX4sDnXLGKsKj8","noest"],
+["02","الشلف","Chlef","بعد المتحف بـ30 متراً، خلف شركة توزيع المياه، الشلف","0770353151","https://maps.app.goo.gl/fN9RvUGnSLXSEAum6?g_st=ac","packers"],
+["03","الأغواط","Laghouat","حي الوئام، اتجاه الطفولة المسعفة، مقابل حمام الأندلس","0550373889","https://maps.app.goo.gl/5nw3477HBRa8LQ517?g_st=ac","packers"],
+["04","أم البواقي","Oum El Bouaghi","تحت الجمارك بالقرب من عيادة نوميديا","0770041985","https://maps.app.goo.gl/9tP5meEzMg3NfKUd6","packers"],
+["05","باتنة","Batna","حي المجاهدين، 800 مسكن، رقم B4، باتنة","0770256543","https://maps.app.goo.gl/BZ3s9q54wXQNecGL8","packers"],
+["06","بجاية","Bejaia","بجاية، مقابل Rose & Bleu","0779678690","https://maps.app.goo.gl/WTP4rtK7rH9sXjZq6?g_st=awb","manimed"],
+["07","بسكرة","Biskra","حي 726 مسكن، مقابل مسجد السنة وبجانب مكتب البريد","0554628728","https://maps.app.goo.gl/vakKTyWYb4w6aJ1P7?g_st=ac","packers"],
+["08","بشار","Bechar","حي 600 مسكن بجانب عيادة الأسنان Douli","0656940695","https://maps.app.goo.gl/VbCUfhb2oAtWHFc56?g_st=ac","packers"],
+["09","البليدة","Blida","11 rue Kritli, Bab Al Dzair, Blida","0563000993","https://maps.app.goo.gl/dGcHwhJwJK7FG5ur6","packers"],
+["10","البويرة","Bouira","حي عمار خوجة، طريق عين الترك، ولاية البويرة","0794979723","https://maps.app.goo.gl/oFhWf7KxMzEngZWi6","tikjda"],
+["11","تمنراست","Tamanrasset","7FJ7RG2F+85","0770127283 / 0770749607 / 0770820674","https://maps.app.goo.gl/N7wc68XVvr5za48Q9","noest"],
+["12","تبسة — وسط المدينة","Tebessa — Centre","طريق عنابة بجانب خيري فاست فود، مقابل بارك يحي طرابلسي","0696819588 / 0770339928","https://maps.app.goo.gl/XscBidbLuWEmoCxV8?g_st=aw","cirta"],
+["12","تبسة — بئر العاتر","Tebessa — Bir El Ater","حي الجمارك، قسم 36، مجموعة ملكية 42، محل رقم 5، طريق الشريعة، بئر العاتر","0661768038","https://maps.app.goo.gl/Jn1Zf2TaakowaG9E9?g_st=ac","cirta"],
+["13","تلمسان","Tlemcen","Rue Derrar Abderahmane, à côté de la station d'essence de Sidi Said","0778174862","https://maps.app.goo.gl/cYvUxxKqES1kuDaJ7","rsd"],
+["14","تيارت","Tiaret","طريق الجامعة عند كاتريام (شرطة)، مقابل سوبرات اليسر، تيارت","0659588000","https://maps.app.goo.gl/WXbNNLT4frkzxr7S8","expedia"],
+["15","تيزي وزو","Tizi Ouzou","Cité 450 logements, nouvelle ville, en face de la salle des fêtes Lilya","0550429176 / 0561623528","https://maps.app.goo.gl/iiwNxS6CFr97CFbJ7?g_st=ac","noest"],
+["16","الجزائر العاصمة — عين النعجة","Alger — Ain Naadja","عين النعجة","0563000991","https://maps.app.goo.gl/99RDCNEjBAToLqTF6","packers"],
+["16","الجزائر العاصمة — الشراقة","Alger — Cheraga","الشراقة قرب CNEP","0563000992","https://maps.app.goo.gl/52hZivMd9Q2oMAZP7","packers"],
+["16","الجزائر العاصمة — برج الكيفان","Alger — Bordj El Kiffan","وسط برج الكيفان بجانب إقامة أزرو","0770736174","https://maps.app.goo.gl/qqJDmFbSmTrxRKDx6?g_st=ac","packers"],
+["17","الجلفة","Djelfa","حي بوتريفيس، طريق بوسعادة، مقابل عمارة الضمان الاجتماعي لحي الوئام، بجانب الدوار (الروتوند)","0770714573","https://maps.app.goo.gl/7TNqJZGNFebkz5fD7","manimed"],
+["18","جيجل","Jijel","Lotissement Cheriguene N°44, Jijel، مقابل الثكنة العسكرية","0794926743","https://maps.app.goo.gl/9YpusezggYmhbNik7","packers"],
+["19","سطيف — وسط المدينة","Setif — Centre","حي الهضاب قرب الجامعة، سطيف","0770250354","https://maps.app.goo.gl/1SD9xAVAy7kJCXJu6","packers"],
+["19","سطيف — العلمة","Setif — El Eulma","حي ضحوة سالم، عدل 2000 مسكن، العلمة","0556578559","https://maps.app.goo.gl/ZrwJQ6S7toAtTmig8","noest"],
+["20","سعيدة","Saida","Cité El Riad, en face de la Maison de l'environnement","0560421128 / 0550428481","https://maps.app.goo.gl/b1dH9rnWAtc2zdUHA?g_st=ac","packers"],
+["21","سكيكدة","Skikda","حي 500 مسكن بجانب مركز البريد 8 ماي، سكيكدة","0660331143","https://maps.app.goo.gl/Ci2jUmd8WpR6THtC7?g_st=ac","expedia"],
+["22","سيدي بلعباس","Sidi Bel Abbes","حي بن حمودة بجانب مسجد خالد بن الوليد، سيدي الجيلالي، سيدي بلعباس","0784790178 / 0541893522","https://maps.app.goo.gl/ZAVTAkjsEYoy5fCx6?g_st=ac","jo express"],
+["23","عنابة","Annaba","Cité 5 juillet 62, Les Hongrois, près de la polyclinique et de la mosquée","0550086166","https://maps.app.goo.gl/muVoB6v5LVue3hu88?g_st=ic","packers"],
+["24","قالمة","Guelma","حي محطة الحافلات (La Gare)، أسفل قاعة الحفلات معاوي، بجانب محل لوازم الصيد","0775041207","https://maps.app.goo.gl/HKhqWwFKQ5wfYQaT7","cirta"],
+["25","قسنطينة","Constantine","Ali Mendjli UV 02, bâtiment Demberi, près de Yes Mall (en face du château d'eau)","0775168505 / 0770960115","https://maps.app.goo.gl/nNZyXqaqW2gJHWaP8","packers"],
+["26","المدية","Medea","طريق كابيندا مقابل معهد التكوين المهني","0563000994","https://g.co/kgs/RC6MZ43","packers"],
+["27","مستغانم","Mostaganem","شمومة، مقابل الإقامة الجامعية هواري بومدين للبنات، بجانب قاعة الرياضة ومحل المنتجات الطبية","0656308672","https://maps.app.goo.gl/V5qUQWf4YBSF2ejw7","packers"],
+["28","المسيلة","M'Sila","حي الشيخ مقراني بجانب عيادة القلعة، المسيلة","0660025941","https://maps.app.goo.gl/ktuwwFganUX4ZW2P6","packers"],
+["29","معسكر","Mascara","معسكر، بجانب المحكمة الجديدة، فوق مطعم ومخبزة بن حوا","0660721005","https://maps.app.goo.gl/AmmTURTRGSMDE5yx7","packers"],
+["30","ورقلة","Ouargla","حي النصر (الخفجي)، خلف البلدية، ورقلة","0655386012","https://maps.app.goo.gl/9qs252cXusJDcTNu9?g_st=ac","pdex"],
+["31","وهران — بئر الجير","Oran — Bir El Djir","بئر الجير، وهران","0773148152 / 0659615460","https://maps.app.goo.gl/QMUWXV4vBH7jnLYq7","packers"],
+["32","البيض","El Bayadh","حي السعادة مقابل مسجد دار الصوف وحمام حليس","0673444871 / 0673278291","https://goo.gl/maps/fkUgf5Qngn7kEKYK8","dhd"],
+["33","إليزي","Illizi","بجانب مقر APC، مقابل الطبيب البيطري بوسط مدينة إليزي","0676086025","https://maps.app.goo.gl/r3Cbw4MnPwEV1oQA6","packers"],
+["34","برج بوعريريج","Bordj Bou Arreridj","حي 5 جويلية مقابل مركز تصفية الدم والاستعجالات الطبية","0670172130","https://maps.app.goo.gl/yvZXzuUudXGQKiV29","packers"],
+["35","بومرداس","Boumerdes","Coopérative 11 December, centre de Boumerdès","0563000996","https://maps.app.goo.gl/xxgwUkqomz59Ceyd8","noest"],
+["36","الطارف","El Tarf","حي ريتين خميس، بجانب الأمن الحضري الأول","0550522421 / 0550523464","https://maps.app.goo.gl/H5kAJ92tRLFddy5n7","dhd"],
+["37","تندوف","Tindouf","محل رقم 2، حي القصابي، قسم 23، رقم 122، بلدية تندوف","0670081307 / 0670058070","https://maps.app.goo.gl/SJxqEu3ryX8dsJdK6","expedia"],
+["38","تيسمسيلت","Tissemsilt","بجانب بنك التنمية ومركز البريد، حي الوئام","0770186120","https://maps.app.goo.gl/Fjamg9cdS1Y5emHV9","packers"],
+["39","الوادي","El Oued","طريق 19 مارس المؤدي إلى متوسطة محمود شريفي والسجل التجاري (طريق المحكمة)، مقابل غميمة للدهانات 1","0557126542","https://maps.app.goo.gl/PNCMNWtG7V5T49vZ8?g_st=ac","cirta"],
+["40","خنشلة","Khenchela","حي السعادة قرب مسجد خديجة أم المؤمنين","0770957960","https://maps.app.goo.gl/ha5uz4pj8TfmMU6z5?g_st=afm","packers"],
+["41","سوق أهراس","Souk Ahras","فيال دغمان فوق مسجد الأمان","0675565680","https://maps.app.goo.gl/FLjmRgdp7ru3f1618?g_st=ac","packers"],
+["42","تيبازة","Tipaza","Cité 1700 logements AADL, Tipaza","0563000995","https://maps.app.goo.gl/g5LswiaL3KKo7hJ38","packers"],
+["43","ميلة","Mila","فوق المحكمة، تحت ابتدائية بلعطار إبراهيم، ميلة","0551504928","https://maps.app.goo.gl/tBNPwwnGjDQyCXws5?g_st=ac","packers"],
+["44","عين الدفلى","Ain Defla","حي ناجم محمد، ليسكادرو مقابل وحدة مياه عين الدفلى","0770012849","https://maps.app.goo.gl/vEJFz9VaCrW2zQMW7?g_st=ac","packers"],
+["45","النعامة","Naama","حديقة فلسطين، المشرية، النعامة","0562600536 / 0663174239","https://maps.app.goo.gl/xFwqEM3hBq6AziGs6","imir"],
+["46","عين تموشنت","Ain Temouchent","Cité Tounsi, route du tribunal, Aïn Témouchent","0552377638","https://maps.app.goo.gl/uxgfxDTsVRuxj1Wr8","ti express"],
+["47","غرداية","Ghardaia","حي سيدي عباز خلف صيدلية قمبار","0541085363","https://maps.app.goo.gl/6JwcJi9q9u5ES2oA6?g_st=aw","kd express"],
+["48","غليزان","Relizane","Cité Berrezagua (village Brali), derrière la poste, près du laboratoire Benderdouche","0552422812","https://maps.app.goo.gl/otpHg5uFaKhdAVYH6","hkg"],
+["49","تيميمون","Timimoun","Cité Mahdjou, porte N°16، مقابل الملعب وSAA","0555518628","https://maps.app.goo.gl/9M2pEWAjDHAaUrKF8","noest"],
+["51","أولاد جلال","Ouled Djellal","بجانب سونلغاز أولاد جلال، اتجاه عيادة الدكتورة بدري زوجة حمريط","0770642352","https://maps.app.goo.gl/FEDatZ46h7ai3gM36?g_st=iw","Bureau mdz Ouled Djalal"],
+["52","بني عباس","Beni Abbes","حي 50 مسكن بجانب الولاية","0670029058","https://maps.app.goo.gl/p8MTrkRAa1msy4ag6?g_st=aw","noest"],
+["53","عين صالح","In Salah","Près de la Direction des travaux publics, en face de l'entrée du radar d'Algérie Télécom","0560362803","https://maps.app.goo.gl/E8boeiuC6jKRZr3f9","noest"],
+["55","تقرت","Touggourt","بجانب الاستعجالات القديمة سليمان عميرات، أمام مصحة الشفاء للدكتور الطبيب حسيني، حي محمد خميستي","0697138992","https://maps.google.com/?q=33.098801,6.060595","packers"],
+["58","المنيعة","El Meniaa","Rue de l’unité Africaine، بجانب مخبزة بوسعيد، على بعد 20 متراً من مسجد سعد بن أبي الوقاص","0770602445","https://maps.app.goo.gl/JN34ACNxT1jq1JZGA","noest"],
 ];
 function updateCommunes(){
 const code=wilayaSelect.value;const isOffice=deliveryType.value==="office";
