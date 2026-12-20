@@ -233,7 +233,13 @@ wilayaSelect.addEventListener("change",()=>{updateCommunes();refreshOrderLink();
    })
   });
   const result=await response.json();
-  if(!response.ok)throw new Error(result.error||"Request failed");
+  if(!response.ok){
+   if(result.code==="PHONE_ORDER_LIMIT"){
+    alert(current==="ar"?result.error:"Vous avez déjà passé 3 commandes avec ce numéro en 30 minutes. Veuillez réessayer un peu plus tard.");
+    return;
+   }
+   throw new Error(result.error||"Request failed");
+  }
   alert(current==="ar"?"تم استلام طلبك بنجاح!\nرقم الطلب: "+result.reference+"\nالمجموع: "+result.total+" دج\nسنتواصل معك لتأكيد الطلب.":"Votre commande a bien été reçue !\nRéférence : "+result.reference+"\nTotal : "+result.total+" DA\nNous vous contacterons pour la confirmer.");
  }catch(error){
   alert(current==="ar"?"تعذر إرسال الطلب حالياً. يرجى المحاولة مرة أخرى أو التواصل معنا عبر واتساب.":"Impossible d'envoyer la commande pour le moment. Réessayez ou contactez-nous sur WhatsApp.");
