@@ -66,11 +66,11 @@ textarea{font-size:15px!important;line-height:1.7}
 .links a{display:none!important}
 main{padding:0!important}
 #collection{width:100%;max-width:none;padding:0!important;margin:0 auto!important}
-#collection>.grid{width:100%;max-width:720px;margin:0 auto;display:block}
+#collection>.grid{width:100%;max-width:900px;margin:0 auto;display:block}
 .product{border:0;border-radius:0;box-shadow:none;min-height:100vh}
-.product-gallery{grid-template-columns:minmax(0,1fr)!important}
-.product-gallery img{height:auto!important;max-height:58vh;min-height:280px;object-fit:contain;padding:8px}
-.product-gallery img[hidden]{display:none!important}
+.product-gallery{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;padding:8px}
+.product-gallery img{display:block!important;width:100%;height:clamp(230px,38vw,420px)!important;max-height:44vh;min-height:0;object-fit:contain;padding:4px;background:#fff;border-radius:10px}
+.product-gallery img[hidden]{display:block!important}
 .product-info{padding:18px clamp(16px,4vw,30px) 30px}
 .product-info .tag{display:none}
 .product-info h3{font-size:25px;margin:0 0 6px}
