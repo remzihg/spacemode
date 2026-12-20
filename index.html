@@ -58,6 +58,29 @@ textarea{font-size:15px!important;line-height:1.7}
  .product-buy{position:sticky;bottom:12px;z-index:4;box-shadow:0 5px 18px #d7192033}
  .wa{bottom:78px}
 }
+
+/* Focused Meta Ads landing page: product and order form only */
+.top,.nav,.hero,#livraison,#faq,#contact,.footer,.section-head,.wa{display:none!important}
+main{padding:0!important}
+#collection{width:100%;max-width:none;padding:0!important;margin:0 auto!important}
+#collection>.grid{width:100%;max-width:720px;margin:0 auto;display:block}
+.product{border:0;border-radius:0;box-shadow:none;min-height:100vh}
+.product-gallery{grid-template-columns:minmax(0,1fr)!important}
+.product-gallery img{height:auto!important;max-height:58vh;min-height:280px;object-fit:contain;padding:8px}
+.product-gallery img[hidden]{display:none!important}
+.product-info{padding:18px clamp(16px,4vw,30px) 30px}
+.product-info .tag{display:none}
+.product-info h3{font-size:25px;margin:0 0 6px}
+.product-info>p{margin-top:4px}
+.product-buy{width:100%;min-height:58px;font-size:18px}
+.customer-details{gap:12px}
+@media(min-width:700px){
+ .product{display:grid;grid-template-columns:1fr 1fr;align-items:start;min-height:100vh}
+ .product-gallery{position:sticky;top:0;min-height:100vh;align-content:center}
+ .product-gallery img{max-height:100vh;height:100vh!important}
+ .product-info{padding:34px 28px}
+}
+
 </style>
 <!-- Meta Pixel Code -->
 <script>
