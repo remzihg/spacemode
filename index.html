@@ -213,7 +213,8 @@ wilayaSelect.addEventListener("change",()=>{updateCommunes();refreshOrderLink();
   alert(current==="ar"?"يرجى إدخال الولاية واختيار البلدية أو مكتب الاستلام ورقم الهاتف أولاً.":"Veuillez renseigner la wilaya, la commune et le numéro de téléphone.");
   return;
  }
- const normalizedPhone=phone.replace(/[\\s().-]/g,"");\n if(!/^(?:0[567]\\d{8}|\\+213[567]\\d{8}|00213[567]\\d{8})$/.test(normalizedPhone)){
+ const normalizedPhone=phone.replace(/[\s().-]/g,"");
+ if(!/^(?:0[567]\d{8}|\+213[567]\d{8}|00213[567]\d{8})$/.test(normalizedPhone)){
   alert(current==="ar"?"يرجى إدخال رقم هاتف جزائري صحيح يبدأ بـ 05 أو 06 أو 07.":"Veuillez saisir un numéro mobile algérien valide (05, 06, 07 ou +213).");
   return;
  }
