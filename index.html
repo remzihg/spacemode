@@ -217,7 +217,7 @@ let current="ar";let selectedColors=[];let selectedSize="L";const waNumber="2137
 function refreshProductGallery(){const black=document.getElementById("blackProductImage"),blue=document.getElementById("blueProductImage"),gallery=document.getElementById("productGallery");black.hidden=false;blue.hidden=false;black.classList.toggle("is-selected",selectedColors.includes("Noir"));blue.classList.toggle("is-selected",selectedColors.includes("Bleu"));gallery.classList.remove("single");}
 function getPricing(){
  const itemCount=selectedColors.length;
- const itemsTotal=itemCount*2300;
+ const itemsTotal=Math.max(1,itemCount)*2300;
  const deliveryFee=deliveryType.value==="office"?400:500;
  const total=itemsTotal+deliveryFee;
  return {itemCount,itemsTotal,deliveryFee,total};
@@ -241,8 +241,8 @@ function refreshOrderLink(){
  const fmt=n=>current==="ar"?n.toLocaleString("ar-DZ")+" دج":n.toLocaleString("fr-FR")+" DA";
  document.getElementById("productPrice").textContent=fmt(pricing.itemsTotal);
  document.getElementById("priceBreakdown").innerHTML=current==="ar"
-  ? "عدد القطع: <b>"+pricing.itemCount+"</b> × 2300 دج<br>سعر المنتجات: <b>"+fmt(pricing.itemsTotal)+"</b><br>التوصيل ("+(isOffice?"مكتب الاستلام":"إلى المنزل")+"): <b>"+fmt(pricing.deliveryFee)+"</b><br><strong>المجموع النهائي: "+fmt(pricing.total)+"</strong>"
-  : "Articles : <b>"+pricing.itemCount+"</b> × 2 300 DA<br>Sous-total : <b>"+fmt(pricing.itemsTotal)+"</b><br>Livraison ("+(isOffice?"bureau":"à domicile")+") : <b>"+fmt(pricing.deliveryFee)+"</b><br><strong>Total à payer : "+fmt(pricing.total)+"</strong>";
+  ? "عدد القطع: <b>"+(pricing.itemCount||1)+"</b> × 2300 دج<br>سعر المنتجات: <b>"+fmt(pricing.itemsTotal)+"</b><br>التوصيل ("+(isOffice?"مكتب الاستلام":"إلى المنزل")+"): <b>"+fmt(pricing.deliveryFee)+"</b><br><strong>المجموع النهائي: "+fmt(pricing.total)+"</strong>"
+  : "Articles : <b>"+(pricing.itemCount||1)+"</b> × 2 300 DA<br>Sous-total : <b>"+fmt(pricing.itemsTotal)+"</b><br>Livraison ("+(isOffice?"bureau":"à domicile")+") : <b>"+fmt(pricing.deliveryFee)+"</b><br><strong>Total à payer : "+fmt(pricing.total)+"</strong>";
  const msg=current==="ar"
   ?"مرحباً SPACEMODE، أريد طلب سروال رياضي. الاسم: "+(customerName||"غير محدد")+"، عدد القطع: "+pricing.itemCount+"، الألوان: "+colorAr+"، المقاس: "+selectedSize+". الولاية: "+w+"، "+(isOffice?"مكتب الاستلام: "+commune+"، العنوان: "+officeAddressText+"، هاتف المكتب: "+officePhone:"البلدية: "+commune)+". طريقة التوصيل: "+deliveryAr+". رقم الزبون: "+phone+". سعر المنتجات: "+pricing.itemsTotal+" دج. التوصيل: "+pricing.deliveryFee+" دج. المجموع النهائي: "+pricing.total+" دج. الدفع عند الاستلام. ملاحظة: "+(note||"لا توجد")
   :"Bonjour SPACEMODE, je souhaite commander. Prénom : "+(customerName||"non renseigné")+", nombre d'articles : "+pricing.itemCount+", couleurs : "+colorFr+", taille : "+selectedSize+". Wilaya : "+w+", "+(isOffice?"bureau : "+commune+", adresse : "+officeAddressText+", téléphone du bureau : "+officePhone:"commune : "+commune)+". Livraison : "+deliveryFr+". Téléphone client : "+phone+". Articles : "+pricing.itemsTotal+" DA. Livraison : "+pricing.deliveryFee+" DA. Total à payer : "+pricing.total+" DA. Paiement à la livraison. Note : "+(note||"Aucune");
