@@ -84,7 +84,10 @@ main{padding:0!important}
  .product-info{padding:34px 28px}
 }
 
-.image-zoom{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:24px}.image-zoom[hidden]{display:none!important}.image-zoom img{display:block!important;max-width:96vw;width:auto;height:auto;max-height:90vh;object-fit:contain;background:#fff;border-radius:8px}.image-zoom-close{position:absolute;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:32px;line-height:1;cursor:pointer;z-index:1}.product-gallery img{cursor:zoom-in}</style>
+.image-zoom{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:24px}.image-zoom[hidden]{display:none!important}.image-zoom img{display:block!important;max-width:96vw;width:auto;height:auto;max-height:90vh;object-fit:contain;background:#fff;border-radius:8px}.image-zoom-close{position:absolute;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:32px;line-height:1;cursor:pointer;z-index:1}.product-gallery img{cursor:zoom-in}/* Clear red frame around every selected trouser photo */
+.product-gallery img.is-selected{border:5px solid #e00000!important;outline:3px solid #e00000!important;outline-offset:-3px;box-shadow:0 0 0 3px #e00000,0 0 18px rgba(224,0,0,.35)!important;border-radius:12px!important}
+.product-gallery img:not(.is-selected){border:5px solid transparent!important;outline:0!important;box-shadow:none!important}
+</style>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
