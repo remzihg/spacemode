@@ -52,6 +52,7 @@ const deliveryOffices=[
 ["09","البليدة","Blida","11 rue Kritli, Bab Al Dzair, Blida","0563000993","https://maps.app.goo.gl/dGcHwhJwJK7FG5ur6"],
 ["16","الجزائر العاصمة — عين النعجة","Alger — Ain Naadja","عين النعجة","0563000991","https://maps.app.goo.gl/99RDCNEjBAToLqTF6"],
 ["16","الجزائر العاصمة — الشراقة","Alger — Cheraga","الشراقة قرب CNEP","0563000992","https://maps.app.goo.gl/52hZivMd9Q2oMAZP7"],
+["16","الجزائر العاصمة — برج الكيفان","Alger — Bordj El Kiffan","Bordj El Kiffan center à côté du dortoir Azrou","0770736174","https://maps.app.goo.gl/qqJDmFbSmTrxRKDx6?g_st=ac"],
 ["17","الجلفة","Djelfa","حي بوتريفيس، طريق بوسعادة، مقابل عمارة الضمان الاجتماعي لحي الوئام بجانب الدوار","0770714573","https://maps.app.goo.gl/7TNqJZGNFebkz5fD7"],
 ["19","سطيف","Setif","حي الهضاب قرب الجامعة، سطيف","0770250354","https://maps.app.goo.gl/1SD9xAVAy7kJCXJu6"],
 ["19","سطيف — العلمة","Setif — El Eulma","حي ضحوة سالم، عدل 2000 مسكن، العلمة","0556578559","https://maps.app.goo.gl/ZrwJQ6S7toAtTmig8"],
@@ -83,7 +84,7 @@ communeData.filter(x=>String(x.wilaya_code??x.wilayaCode??x.wilaya_code_69??"").
 }
 refreshOfficeDetails();
 }
-function refreshOfficeDetails(){const o=communeSelect.selectedOptions[0];const active=deliveryType.value==="office"&&o&&o.dataset.office==="true";officeAddressWrap.style.display=active?"block":"none";if(active){officeAddress.textContent=(current==="ar"?"العنوان: ":"Address: ")+o.dataset.address+(current==="ar"?" · الهاتف: ":" · Phone: ")+o.dataset.phone;officeMapLink.href=o.dataset.map;}}
+function refreshOfficeDetails(){const o=communeSelect.selectedOptions[0];const active=deliveryType.value==="office"&&o&&o.dataset.office==="true";officeAddressWrap.style.display=active?"block":"none";if(active){officeAddress.textContent=(current==="ar"?"اسم المكتب: "+o.dataset.ar+" · العنوان: ":"Office: "+o.dataset.fr+" · Address: ")+o.dataset.address+(current==="ar"?" · رقم الهاتف: ":" · Office phone: ")+o.dataset.phone;officeMapLink.href=o.dataset.map;}}
 
 let current="ar";let selectedColors=["Noir"];let selectedSize="L";const waNumber="213798138381";
 function refreshProductGallery(){const black=document.getElementById("blackProductImage"),blue=document.getElementById("blueProductImage"),gallery=document.getElementById("productGallery");black.hidden=!selectedColors.includes("Noir");blue.hidden=!selectedColors.includes("Bleu");gallery.classList.toggle("single",selectedColors.length===1);}
