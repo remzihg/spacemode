@@ -72,7 +72,7 @@ textarea{font-size:15px!important;line-height:1.7}
 <div><label class="option-label" for="communeInput" data-i="communeLabel">البلدية</label><select id="communeSelect" required class="choice" style="width:100%;background:#10110f"><option value="">اختر الولاية أولاً</option></select></div>
 <div id="officeAddressWrap" style="grid-column:1/-1;display:none"><p class="selection-note" id="officeAddress"></p><a id="officeMapLink" class="btn alt" href="#" target="_blank" rel="noopener" data-i="officeMap">عرض موقع المكتب على الخريطة</a></div>
 <div style="grid-column:1/-1"><label class="option-label" for="phoneInput" data-i="phoneLabel">رقم الهاتف</label><input id="phoneInput" required class="choice" type="tel" inputmode="tel" style="width:100%;background:#10110f" placeholder="05 / 06 / 07 ..."></div>
-</div><label class="option-label" for="orderNote" data-i="noteLabel">ملاحظة إضافية (اختياري)</label><textarea id="orderNote" rows="3" placeholder="اكتب أي تفاصيل إضافية هنا..." data-placeholder-ar="اكتب أي تفاصيل إضافية هنا..." data-placeholder-fr="Écris ici toute information complémentaire..." style="width:100%;padding:12px;background:#10110f;border:1px solid #d0d5dd;color:#172033;font:inherit;resize:vertical"></textarea><p class="selection-note" id="selectionNote">اللون: أسود · المقاس: L</p><a class="btn product-buy" id="orderProductLink" href="#" target="_blank" rel="noopener" data-i="orderProduct">اطلب عبر واتساب ↗</a></div></article>
+</div><label class="option-label" for="orderNote" data-i="noteLabel">ملاحظة إضافية (اختياري)</label><textarea id="orderNote" rows="3" placeholder="اكتب أي تفاصيل إضافية هنا..." data-placeholder-ar="اكتب أي تفاصيل إضافية هنا..." data-placeholder-fr="Écris ici toute information complémentaire..." style="width:100%;padding:12px;background:#10110f;border:1px solid #d0d5dd;color:#172033;font:inherit;resize:vertical"></textarea><p class="selection-note" id="selectionNote">اللون: أسود · المقاس: L</p><button class="btn product-buy" id="orderProductLink" type="button" data-i="orderProduct">تأكيد الطلب ↗</button></div></article>
 </div></section>
 <section class="how section" id="livraison"><div class="wrap"><div class="eyebrow" data-i="deliveryEyebrow">SIMPLE & EASY</div><h2 data-i="deliveryTitle">COMMENT COMMANDER ?</h2><div class="steps"><div class="step"><b data-i="step1Label">01 — CHOISIS</b><h3 data-i="step1Title">Découvre les articles</h3><p data-i="step1Text">Parcours la collection et repère la pièce qui te plaît.</p></div><div class="step"><b data-i="step2Label">02 — CONTACTE-NOUS</b><h3 data-i="step2Title">Commande sur WhatsApp</h3><p data-i="step2Text">Envoie-nous le nom de l’article, ta taille et ta wilaya.</p></div><div class="step"><b data-i="step3Label">03 — REÇOIS</b><h3 data-i="step3Title">Paye à la livraison</h3><p data-i="step3Text">Confirme les détails avec notre équipe et règle ta commande à la réception.</p></div></div></div></section>
 <section class="wrap section contact" id="contact"><div><div class="eyebrow" data-i="contactEyebrow">LET'S TALK</div><h2 data-i="contactTitle">PRÊT À BOUGER ?</h2><p data-i="contactText">Une question sur un article, une taille ou la livraison ?<br>Écris-nous directement sur WhatsApp.</p></div><a class="btn" href="https://wa.me/213798138381?text=Bonjour%20SPACEMODE%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20vos%20articles." target="_blank" rel="noopener" data-i="contactButton">CONTACTER SPACEMODE ↗</a></section>
@@ -196,10 +196,49 @@ function refreshOrderLink(){
  const msg=current==="ar"
   ?"مرحباً SPACEMODE، أريد طلب سروال رياضي. عدد القطع: "+pricing.itemCount+"، الألوان: "+colorAr+"، المقاس: "+selectedSize+". الولاية: "+w+"، "+(isOffice?"مكتب الاستلام: "+commune+"، العنوان: "+officeAddressText+"، هاتف المكتب: "+officePhone:"البلدية: "+commune)+". طريقة التوصيل: "+deliveryAr+". رقم الزبون: "+phone+". سعر المنتجات: "+pricing.itemsTotal+" دج. التوصيل: "+pricing.deliveryFee+" دج. المجموع النهائي: "+pricing.total+" دج. الدفع عند الاستلام. ملاحظة: "+(note||"لا توجد")
   :"Bonjour SPACEMODE, je souhaite commander. Nombre d'articles : "+pricing.itemCount+", couleurs : "+colorFr+", taille : "+selectedSize+". Wilaya : "+w+", "+(isOffice?"bureau : "+commune+", adresse : "+officeAddressText+", téléphone du bureau : "+officePhone:"commune : "+commune)+". Livraison : "+deliveryFr+". Téléphone client : "+phone+". Articles : "+pricing.itemsTotal+" DA. Livraison : "+pricing.deliveryFee+" DA. Total à payer : "+pricing.total+" DA. Paiement à la livraison. Note : "+(note||"Aucune");
- document.getElementById("orderProductLink").href="https://wa.me/"+waNumber+"?text="+encodeURIComponent(msg);
+ document.getElementById("orderProductLink").dataset.orderMessage=msg;
  document.getElementById("selectionNote").textContent=current==="ar"?"الألوان: "+colorAr+" · المقاس: "+selectedSize:"Couleurs : "+colorFr+" · Taille : "+selectedSize;
 }
 document.querySelectorAll("[data-color]").forEach(b=>b.addEventListener("click",()=>{const c=b.dataset.color;if(selectedColors.includes(c)){if(selectedColors.length>1)selectedColors=selectedColors.filter(x=>x!==c);}else if(selectedColors.length<2){selectedColors=[...selectedColors,c];}else{selectedColors=[selectedColors[1],c];}document.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",String(selectedColors.includes(x.dataset.color))));refreshOrderLink();}));document.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{selectedSize=b.dataset.size;document.querySelectorAll("[data-size]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));refreshOrderLink();}));
 function applyLanguage(){Array.from(wilayaSelect.options).forEach(o=>{if(o.dataset.ar)o.textContent=o.value+" — "+(current==="ar"?o.dataset.ar:o.dataset.fr);});Array.from(communeSelect.options).forEach(o=>{if(o.dataset.ar)o.textContent=current==="ar"?o.dataset.ar:o.dataset.fr;});Array.from(deliveryType.options).forEach(o=>{o.textContent=o.value==="home"?copy[current].homeDelivery:copy[current].officeDelivery;});const priceEl=document.getElementById("productPrice");priceEl.setAttribute("dir","ltr");priceEl.setAttribute("lang",current==="ar"?"ar":"fr");priceEl.style.direction="ltr";priceEl.style.unicodeBidi="isolate";priceEl.style.fontVariantNumeric="lining-nums";document.getElementById("orderNote").placeholder=current==="ar"?document.getElementById("orderNote").dataset.placeholderAr:document.getElementById("orderNote").dataset.placeholderFr;document.querySelector("meta[name=description]").content=current==="ar"?"SPACEMODE تقدم ملابس مريحة وعملية لمختلف الأعمار، مناسبة للرياضة والارتداء اليومي، مع التوصيل إلى جميع ولايات الجزائر.":"SPACEMODE propose des vêtements confortables et pratiques pour le sport et le quotidien, avec livraison dans toute l’Algérie.";document.documentElement.lang=current;document.documentElement.dir=current==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>{const v=copy[current][el.dataset.i];if(v!==undefined)el.innerHTML=v;});document.getElementById("langToggle").textContent=current==="ar"?"Français":"العربية";refreshOrderLink();}function switchLanguage(){current=current==="ar"?"fr":"ar";applyLanguage();try{updateCommunes();}catch(error){console.error("Language switch commune refresh:",error);}}
-wilayaSelect.addEventListener("change",()=>{updateCommunes();refreshOrderLink();});deliveryType.addEventListener("change",()=>{updateCommunes();refreshOrderLink();});communeSelect.addEventListener("change",refreshOrderLink);document.getElementById("langToggle").addEventListener("click",switchLanguage);["orderNote","phoneInput","wilayaSelect","communeSelect","deliveryType"].forEach(id=>document.getElementById(id).addEventListener("input",refreshOrderLink));document.getElementById("orderProductLink").addEventListener("click",e=>{if(!wilayaSelect.value||!communeSelect.value||!document.getElementById("phoneInput").value.trim()||communeSelect.selectedOptions[0]?.disabled){e.preventDefault();alert(current==="ar"?"يرجى إدخال الولاية واختيار البلدية أو مكتب الاستلام ورقم الهاتف أولاً.":"Veuillez renseigner la wilaya, la commune et le numéro de téléphone.");}});applyLanguage();
+wilayaSelect.addEventListener("change",()=>{updateCommunes();refreshOrderLink();});deliveryType.addEventListener("change",()=>{updateCommunes();refreshOrderLink();});communeSelect.addEventListener("change",refreshOrderLink);document.getElementById("langToggle").addEventListener("click",switchLanguage);["orderNote","phoneInput","wilayaSelect","communeSelect","deliveryType"].forEach(id=>document.getElementById(id).addEventListener("input",refreshOrderLink));document.getElementById("orderProductLink").addEventListener("click",async e=>{
+ const button=e.currentTarget;
+ const phone=document.getElementById("phoneInput").value.trim();
+ const wilaya=wilayaSelect.selectedOptions[0]?.dataset?.[current==="ar"?"ar":"fr"]||"";
+ const selected=communeSelect.selectedOptions[0];
+ const isOffice=deliveryType.value==="office";
+ const destination=selected?.dataset?.[current==="ar"?"ar":"fr"]||communeSelect.value;
+ if(!wilaya||!destination||!phone||selected?.disabled){
+  alert(current==="ar"?"يرجى إدخال الولاية واختيار البلدية أو مكتب الاستلام ورقم الهاتف أولاً.":"Veuillez renseigner la wilaya, la commune et le numéro de téléphone.");
+  return;
+ }
+ if(!/^[+0-9 ()-]{8,25}$/.test(phone)){
+  alert(current==="ar"?"يرجى إدخال رقم هاتف صحيح.":"Veuillez saisir un numéro de téléphone valide.");
+  return;
+ }
+ const original=button.textContent;
+ button.disabled=true;
+ button.textContent=current==="ar"?"جارٍ إرسال الطلب...":"Envoi de la commande...";
+ try{
+  const response=await fetch("https://cmpatogovtgtojmggjqe.supabase.co/functions/v1/submit-order",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtcGF0b2dvdnRndG9qbWdnanFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzU3MDIsImV4cCI6MjExMzM1MTcwMn0.HCnpO1EtCrhslisrdqniAtcKZ1PydcNG85iOfDPRRxA"},
+   body:JSON.stringify({
+    phone,wilaya,destination,deliveryType:deliveryType.value,
+    officeAddress:isOffice?(selected?.dataset?.address||""):"",
+    officePhone:isOffice?(selected?.dataset?.phone||""):"",
+    colors:selectedColors,size:selectedSize,note:document.getElementById("orderNote").value.trim()
+   })
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Request failed");
+  alert(current==="ar"?"تم استلام طلبك بنجاح!\nرقم الطلب: "+result.reference+"\nالمجموع: "+result.total+" دج\nسنتواصل معك لتأكيد الطلب.":"Votre commande a bien été reçue !\nRéférence : "+result.reference+"\nTotal : "+result.total+" DA\nNous vous contacterons pour la confirmer.");
+ }catch(error){
+  alert(current==="ar"?"تعذر إرسال الطلب حالياً. يرجى المحاولة مرة أخرى أو التواصل معنا عبر واتساب.":"Impossible d'envoyer la commande pour le moment. Réessayez ou contactez-nous sur WhatsApp.");
+  console.error(error);
+ }finally{
+  button.disabled=false;
+  button.textContent=original;
+ }
+});applyLanguage();
 </script></body></html>
