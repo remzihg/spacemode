@@ -293,7 +293,7 @@ wilayaSelect.addEventListener("change",()=>{updateCommunes();refreshOrderLink();
   const result=await response.json();
   if(!response.ok){
    if(result.code==="PHONE_ORDER_LIMIT"){
-    alert(current==="ar"?result.error:"Vous avez déjà passé 3 commandes avec ce numéro en 30 minutes. Veuillez réessayer un peu plus tard.");
+    alert(current==="ar"?"تم حظرك ولا يمكنك تقديم المزيد من الطلبات.":"Vous êtes bloqué et ne pouvez plus passer de commandes.");
     return;
    }
    throw new Error(result.error||"Request failed");
