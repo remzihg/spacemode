@@ -273,11 +273,6 @@ wilayaSelect.addEventListener("change",()=>{updateCommunes();refreshOrderLink();
   alert(current==="ar"?"يرجى إدخال رقم هاتف جزائري صحيح يبدأ بـ 05 أو 06 أو 07.":"Veuillez saisir un numéro mobile algérien valide (05, 06, 07 ou +213).");
   return;
  }
- const normalizedAdditionalPhone=additionalPhone.replace(/[\s().-]/g,"");
- if(additionalPhone && !/^(?:0[567]\d{8}|\+213[567]\d{8}|00213[567]\d{8})$/.test(normalizedAdditionalPhone)){
-  alert(current==="ar"?"يرجى إدخال رقم هاتف إضافي جزائري صحيح يبدأ بـ 05 أو 06 أو 07.":"Veuillez saisir un numéro supplémentaire valide (05, 06, 07 ou +213).");
-  return;
- }
  if(typeof fbq==="function"){
   fbq('track', 'InitiateCheckout', {content_name:'SPACEMODE Sportswear', content_type:'product', num_items:selectedColors.length});
  }
