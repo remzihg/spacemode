@@ -621,6 +621,22 @@ main{padding:0!important}
   .customer-icon-field.customer-note-field{min-height:84px!important}
 }
 
+
+/* Square, flush edges: remove rounded corners that create visible corner gaps */
+.customer-icon-field,
+.customer-icon-field.customer-note-field{
+  border-radius:0!important;
+  overflow:hidden!important;
+}
+.customer-icon-field>.customer-field-icon{
+  border-radius:0!important;
+}
+.customer-icon-field>input,
+.customer-icon-field>select,
+.customer-icon-field>textarea{
+  border-radius:0!important;
+}
+
 </style>
 <!-- Meta Pixel Code -->
 <script>
