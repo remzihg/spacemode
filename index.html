@@ -373,6 +373,93 @@ main{padding:0!important}
   .product-info .options > div:has([data-size]) .choice { min-height: 56px; }
 }
 
+
+/* Compact reference-style proportions: narrower content, not a colour redesign */
+@media (max-width: 700px) {
+  #collection > .grid {
+    width: 84%;
+    max-width: 560px;
+    margin-inline: auto !important;
+  }
+  .product { width: 100%; }
+  .product-description {
+    padding: 12px 4px 8px !important;
+    font-size: 15px !important;
+  }
+  .product-gallery {
+    padding: 6px 0 2px !important;
+    gap: 6px !important;
+  }
+  .product-photo-frame img {
+    height: clamp(220px, 64vw, 340px) !important;
+  }
+  .product-price-after-gallery {
+    margin: 10px 0 0 !important;
+    font-size: 25px !important;
+  }
+  .product-info { padding: 10px 0 24px !important; }
+  .product-info .options {
+    gap: 16px !important;
+    margin: 12px 0 18px !important;
+  }
+  .option-label { font-size: 14px !important; margin-bottom: 7px !important; }
+  .product-info .options > div:has([data-size]) .choice-row { gap: 8px !important; }
+  .product-info .options > div:has([data-size]) .choice {
+    min-height: 48px !important;
+    padding: 9px 5px !important;
+    font-size: 14px !important;
+    border-radius: 8px !important;
+  }
+  .color-pack-choices { gap: 7px !important; }
+  .color-pack-choices .choice {
+    min-height: 48px !important;
+    padding: 9px 5px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+  }
+  .size-guide {
+    margin-top: 7px !important;
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+  }
+  .form-heading { margin: 20px 0 4px !important; font-size: 18px !important; }
+  .customer-details {
+    gap: 11px !important;
+    margin: 12px 0 16px !important;
+  }
+  .customer-details input.choice,
+  .customer-details select.choice {
+    min-height: 49px !important;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    border-radius: 9px !important;
+  }
+  #orderNote {
+    min-height: 66px !important;
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+  }
+  .price-breakdown {
+    padding: 12px !important;
+    margin: 10px 0 !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+  }
+  .price-breakdown strong { font-size: 16px !important; }
+  #orderProductLink {
+    min-height: 50px !important;
+    margin-top: 12px !important;
+    font-size: 15px !important;
+    border-radius: 9px !important;
+  }
+  .product-detail-gallery { margin-top: 20px !important; }
+}
+@media (min-width: 701px) {
+  #collection > .grid { width: min(88%, 620px) !important; }
+  .product-info { padding-inline: 24px !important; }
+}
+
 </style>
 <!-- Meta Pixel Code -->
 <script>
