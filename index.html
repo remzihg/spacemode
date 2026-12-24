@@ -837,6 +837,27 @@ header.wrap.nav > a.logo span{direction:ltr!important;unicode-bidi:isolate!impor
   header.wrap.nav > a.logo{padding:10px 20px!important}
 }
 
+
+/* Desktop fix: keep the two-piece offer text inside its card */
+@media(min-width:701px){
+  .color-pack-choices .choice[data-pack="Noir,Bleu"]{
+    grid-column:1 / -1!important;
+    min-width:0!important;
+    white-space:normal!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+    text-align:center!important;
+    padding:14px 42px!important;
+    min-height:68px!important;
+  }
+  .color-pack-choices .choice[data-pack="Noir,Bleu"] [data-i="bothColors"]{
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+  .color-pack-choices .choice[data-pack="Noir,Bleu"] .bundle-saving{
+    white-space:normal!important;
+  }
+}
 </style>
 </head>
 <body>
