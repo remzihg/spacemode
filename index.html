@@ -852,7 +852,7 @@ function getPricing(){
  const itemsTotal=itemCount===2?4600:2500;\n const discount=itemCount===2?400:0;
  const deliveryFee=deliveryType.value==="office"?400:500;
  const total=itemsTotal+deliveryFee;
- return {itemCount,itemsTotal,deliveryFee,total};
+ return {itemCount,itemsTotal,discount,deliveryFee,total};
 }
 function refreshOrderLink(){
  refreshProductGallery();refreshOfficeDetails();
