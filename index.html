@@ -750,11 +750,67 @@ src="https://www.facebook.com/tr?id=1640941050520948&ev=PageView&noscript=1"
 .bundle-promo-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.bundle-promo-prices>div{padding:11px;border:1px solid #e6e6e6;border-radius:11px;background:#fff;display:flex;flex-direction:column;gap:4px}.bundle-promo-prices small{font-size:12px;color:#666}.bundle-promo-prices strong{font-size:24px;line-height:1.2;font-weight:950;direction:ltr;unicode-bidi:isolate}.bundle-promo-prices strong span{font-size:12px}.bundle-promo-prices del{font-size:13px;color:#888}.bundle-promo-two{border:2px solid #d71920!important;background:#fff5f5!important}.bundle-promo-two strong{color:#b5121b}.bundle-promo p{margin:12px 0 0;font-size:13px;line-height:1.6;font-weight:750;color:#7e171c}
 #productPrice .price-old{font-size:.58em;color:#888;text-decoration:line-through;font-weight:650;margin-inline-end:10px}#productPrice .price-current{font-weight:950;color:#b5121b}#priceBreakdown .price-old{color:#888;text-decoration:line-through;font-weight:600;margin-inline-end:8px}#priceBreakdown .price-current{color:#b5121b;font-weight:900}
 @media(max-width:420px){.bundle-promo{padding:13px}.bundle-promo-prices strong{font-size:21px}.bundle-promo-label{font-size:13px}}
+
+/* Centered, lightweight SPACEMODE header branding */
+header.nav{
+  position:relative!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  min-height:76px!important;
+  padding:12px 0!important;
+  flex-wrap:nowrap!important;
+}
+header.nav .logo{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:8px 0!important;
+  white-space:nowrap!important;
+  font-size:clamp(23px,3.2vw,31px)!important;
+  line-height:1!important;
+  letter-spacing:2px!important;
+  animation:none!important;
+}
+header.nav .logo span{color:#e53935!important}
+header.nav .links{
+  position:absolute!important;
+  right:0!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:auto!important;
+  margin:0!important;
+  gap:0!important;
+}
+header.nav .links .lang-btn{
+  min-height:38px;
+  padding:8px 10px;
+  border-radius:8px;
+}
+@media(max-width:700px){
+  header.nav{min-height:68px!important;padding:10px 0!important}
+  header.nav .logo{font-size:clamp(20px,5.2vw,24px)!important;letter-spacing:1.5px!important}
+  header.nav .links{width:auto!important}
+  header.nav .links .lang-btn{font-size:11px;padding:7px 8px}
+}
+@media(max-width:360px){
+  header.nav .logo{font-size:19px!important;letter-spacing:1px!important}
+  header.nav .links .lang-btn{font-size:10px;padding:6px}
+}
+
 </style>
 </head>
 <body>
 <div class="top" data-i="top">🔥 تخفيضات SPACEMODE — أفضل جودة وسعر في الجزائر 🔥</div>
-<header class="wrap nav"><a class="logo" href="#">SPACE<span>MODE</span></a><nav class="links"><a href="#collection" data-i="navCollection">COLLECTION</a><a href="#livraison" data-i="navDelivery">LIVRAISON</a><a href="#contact" data-i="navContact">CONTACT</a><button class="lang-btn" id="langToggle" type="button">العربية</button></nav></header>
+<header class="wrap nav"><a class="logo" href="#" aria-label="SPACEMODE home">SPACE<span>MODE</span></a><nav class="links"><a href="#collection" data-i="navCollection">COLLECTION</a><a href="#livraison" data-i="navDelivery">LIVRAISON</a><a href="#contact" data-i="navContact">CONTACT</a><button class="lang-btn" id="langToggle" type="button">العربية</button></nav></header>
 <main>
 <section class="wrap hero"><div><div class="eyebrow" data-i="heroEyebrow">SPORT · STREET · EVERYDAY</div><h1>MOVE<br><em>YOUR</em><br>WAY.</h1><p data-i="heroText">🔥 تخفيض خاص على سروال SPACEMODE الرياضي! أفضل جودة وسعر في الجزائر. راحة وأناقة للرياضة والارتداء اليومي، مع الدفع عند الاستلام والتوصيل إلى ولايتك.</p><div class="actions"><a class="btn" href="#collection" data-i="heroShop">DÉCOUVRIR LA COLLECTION ↗</a><a class="btn alt" href="#contact" data-i="heroContact">NOUS CONTACTER</a></div></div></section>
 <section class="wrap section" id="collection"><div class="section-head"><div><h2 data-i="collectionTitle">LA COLLECTION</h2></div><p data-i="collectionNote">عرض محدود — اطلب الآن قبل انتهاء التخفيض.</p></div><div class="grid">
