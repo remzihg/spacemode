@@ -683,6 +683,16 @@ main{padding:0!important}
  .call-float{left:12px!important;right:auto!important}
 }
 
+/* Fix phone number field layout and text direction */
+.customer-details .customer-phone-primary{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+.customer-details .customer-phone-primary .customer-icon-field{display:flex!important;flex-direction:row!important;direction:rtl!important;align-items:stretch!important;width:100%!important;height:54px!important;min-width:0!important;box-sizing:border-box!important;border:1px solid #cfd5df!important;border-radius:10px!important;overflow:hidden!important;background:#fff!important}
+.customer-details .customer-phone-primary .customer-field-icon{position:static!important;flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:auto!important;min-height:0!important;margin:0!important;border:0!important;border-left:1px solid #e1e5eb!important;border-radius:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#f3f4f6!important}
+.customer-details .customer-phone-primary input#phoneInput{display:block!important;flex:1 1 0!important;width:0!important;min-width:0!important;height:100%!important;min-height:0!important;box-sizing:border-box!important;margin:0!important;padding:10px 14px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#172033!important;font-size:17px!important;line-height:1.5!important;direction:ltr!important;text-align:left!important;unicode-bidi:plaintext!important;outline:0!important;box-shadow:none!important}
+.customer-details .customer-phone-primary input#phoneInput::placeholder{color:#858585!important;opacity:1!important;text-align:right!important;direction:rtl!important}
+.customer-details .customer-phone-primary .customer-icon-field:focus-within{border-color:#d71920!important;box-shadow:0 0 0 3px rgba(215,25,32,.08)!important}
+.customer-details .customer-phone-primary .selection-note{margin:6px 0 0!important;font-size:13px!important;line-height:1.6!important}
+@media(max-width:700px){.customer-details .customer-phone-primary .customer-field-icon{flex-basis:44px!important;width:44px!important;min-width:44px!important}.customer-details .customer-phone-primary input#phoneInput{font-size:16px!important;padding:10px 12px!important}}
+
 /* Improve readability of product and order details */
 .product-info h3{font-size:clamp(25px,3vw,29px)!important;line-height:1.45!important;font-weight:900!important;color:#172033!important}
 .product-info>p,.product-info p{font-size:16px!important;line-height:1.85!important;color:#344054!important}
