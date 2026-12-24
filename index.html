@@ -706,6 +706,12 @@ main{padding:0!important}
 .price-breakdown{font-size:16px!important;line-height:2!important;color:#273244!important}
 .price-breakdown strong{font-size:20px!important;font-weight:900!important}
 .chip{font-size:14px!important;font-weight:700!important}
+#priceBreakdown{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;padding:14px 16px!important;line-height:1.55!important}
+#priceBreakdown span{display:flex;justify-content:space-between;align-items:center;gap:12px;white-space:normal!important}
+#priceBreakdown span b{white-space:nowrap}
+#priceBreakdown .discount-line,#priceBreakdown .discount-line b{color:#b5121b;font-weight:800}
+#priceBreakdown strong{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:9px;margin-top:2px;border-top:1px solid #ffd7d7;color:#172033;font-size:16px!important;line-height:1.5;white-space:normal!important}
+@media(max-width:390px){#priceBreakdown{padding:12px!important;gap:7px!important}#priceBreakdown strong{font-size:14px!important}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -887,8 +893,14 @@ function refreshOrderLink(){
  document.getElementById("productPrice").innerHTML=pricing.itemCount===2?"<span class='price-old'>"+fmt(5000)+"</span><span class='price-current'>"+fmt(4600)+"</span>":"<span class='price-current'>"+fmt(2500)+"</span>";
  document.getElementById("deliveryFeeInfo").textContent=current==="ar"?"سعر التوصيل ("+(isOffice?"مكتب الاستلام":"إلى المنزل")+"): "+fmt(pricing.deliveryFee):"Frais de livraison ("+(isOffice?"bureau de retrait":"à domicile")+") : "+fmt(pricing.deliveryFee);
  document.getElementById("priceBreakdown").innerHTML=current==="ar"
-  ? "<span>المنتجات: <b>"+fmt(pricing.itemsTotal)+"</b></span>"+(pricing.discount?"<span>السعر الأصلي: <b class=\"price-old\">"+fmt(5000)+"</b></span><span>سعر قطعتين بعد الخصم: <b class=\"price-current\">"+fmt(4600)+"</b></span><span>خصم شراء قطعتين: <b>-"+fmt(pricing.discount)+"</b></span>":"")+"<span>التوصيل: <b>"+fmt(pricing.deliveryFee)+"</b></span><strong>الإجمالي: "+fmt(pricing.total)+"</strong>"
-   : "<span>Articles : <b>"+fmt(pricing.itemsTotal)+"</b></span>"+(pricing.discount?"<span>Prix initial : <b class=\"price-old\">"+fmt(5000)+"</b></span><span>Prix des 2 après remise : <b class=\"price-current\">"+fmt(4600)+"</b></span><span>Économie sur 2 pantalons : <b>-"+fmt(pricing.discount)+"</b></span>":"")+"<span>Livraison : <b>"+fmt(pricing.deliveryFee)+"</b></span><strong>Total : "+fmt(pricing.total)+"</strong>";
+  ? (pricing.discount
+      ? "<span>ثمن السروالين: <b>"+fmt(5000)+"</b></span><span class=\"discount-line\">تخفيض العرض: <b>-"+fmt(pricing.discount)+"</b></span>"
+      : "<span>ثمن السروال: <b>"+fmt(pricing.itemsTotal)+"</b></span>")
+    +"<span>التوصيل: <b>"+fmt(pricing.deliveryFee)+"</b></span><strong>المبلغ الإجمالي عند الاستلام: "+fmt(pricing.total)+"</strong>"
+  : (pricing.discount
+      ? "<span>Prix des 2 pantalons : <b>"+fmt(5000)+"</b></span><span class=\"discount-line\">Remise : <b>-"+fmt(pricing.discount)+"</b></span>"
+      : "<span>Prix du pantalon : <b>"+fmt(pricing.itemsTotal)+"</b></span>")
+    +"<span>Livraison : <b>"+fmt(pricing.deliveryFee)+"</b></span><strong>Total à payer à la livraison : "+fmt(pricing.total)+"</strong>";
  const msg=current==="ar"
   ?"مرحباً SPACEMODE، أريد طلب سروال رياضي. الاسم: "+(customerName||"غير محدد")+"، عدد القطع: "+pricing.itemCount+"، الألوان: "+colorAr+"، المقاس: "+selectedSize+". الولاية: "+w+"، "+(isOffice?"مكتب الاستلام: "+commune+"، العنوان: "+officeAddressText+"، هاتف المكتب: "+officePhone:"البلدية: "+commune)+". طريقة التوصيل: "+deliveryAr+". رقم الزبون: "+phone+". سعر المنتجات: "+pricing.itemsTotal+" دج. "+(pricing.discount?"خصم قطعتين: "+pricing.discount+" دج. ":"")+"التوصيل: "+pricing.deliveryFee+" دج. المجموع النهائي: "+pricing.total+" دج. الدفع عند الاستلام. ملاحظة: "+(note||"لا توجد")
   :"Bonjour SPACEMODE, je souhaite commander. Prénom : "+(customerName||"non renseigné")+", nombre d'articles : "+pricing.itemCount+", couleurs : "+colorFr+", taille : "+selectedSize+". Wilaya : "+w+", "+(isOffice?"bureau : "+commune+", adresse : "+officeAddressText+", téléphone du bureau : "+officePhone:"commune : "+commune)+". Livraison : "+deliveryFr+". Téléphone client : "+phone+". Articles : "+pricing.itemsTotal+" DA. "+(pricing.discount?"Remise lot de 2 : "+pricing.discount+" DA. ":"")+"Livraison : "+pricing.deliveryFee+" DA. Total à payer : "+pricing.total+" DA. Paiement à la livraison. Note : "+(note||"Aucune");
