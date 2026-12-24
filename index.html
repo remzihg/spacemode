@@ -230,16 +230,16 @@ main{padding:0!important}
     line-height: 1.8 !important;
   }
   .product-gallery {
-    grid-template-columns: 1fr !important;
-    padding: 8px 12px 4px !important;
-    gap: 12px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    padding: 8px 10px 4px !important;
+    gap: 8px !important;
     background: #fff !important;
   }
   .product-photo-frame { border-radius: 12px !important; }
   .product-photo-frame img {
-    height: clamp(390px, 112vw, 520px) !important;
-    padding: 4px !important;
-    transform: scale(1.08) !important;
+    height: clamp(320px, 88vw, 420px) !important;
+    padding: 0 !important;
+    transform: scale(1.32) !important;
     object-fit: contain !important;
   }
   .product-price-after-gallery {
