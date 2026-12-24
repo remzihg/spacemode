@@ -819,6 +819,27 @@ header.nav .links .lang-btn{
   header.nav .links .lang-btn{font-size:10px;padding:6px}
 }
 
+
+/* Correct left-to-right wordmark order and give its white tile clear side spacing */
+header.wrap.nav > a.logo{
+  direction:ltr!important;
+  unicode-bidi:isolate!important;
+  writing-mode:horizontal-tb!important;
+  display:inline-flex!important;
+  flex-direction:row!important;
+  white-space:nowrap!important;
+  padding:13px 34px!important;
+  min-width:max-content!important;
+  box-sizing:border-box!important;
+}
+header.wrap.nav > a.logo span{direction:ltr!important;unicode-bidi:isolate!important}
+@media(max-width:700px){
+  header.wrap.nav > a.logo{padding:11px 25px!important}
+}
+@media(max-width:360px){
+  header.wrap.nav > a.logo{padding:10px 20px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1052,14 +1073,3 @@ document.getElementById("orderProductLink").addEventListener("click",async e=>{
 });const imageZoom=document.getElementById("imageZoom"),imageZoomPhoto=document.getElementById("imageZoomPhoto");const galleryImages=[document.getElementById("blackProductImage"),document.getElementById("blueProductImage")];let zoomImageIndex=0,touchStartX=0,touchStartY=0;galleryImages.forEach(img=>{img.draggable=false;img.addEventListener("contextmenu",e=>e.preventDefault());img.addEventListener("dragstart",e=>e.preventDefault());});function showZoomImage(index){zoomImageIndex=(index+galleryImages.length)%galleryImages.length;const img=galleryImages[zoomImageIndex];imageZoomPhoto.src=img.src;imageZoomPhoto.alt=img.alt;}function closeImageZoom(){imageZoom.hidden=true;imageZoomPhoto.removeAttribute("src");document.body.style.overflow="";}galleryImages.forEach((img,index)=>img.addEventListener("click",()=>{showZoomImage(index);imageZoom.hidden=false;document.body.style.overflow="hidden";}));function swipeZoomImage(direction){showZoomImage(zoomImageIndex+direction);}imageZoom.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;},{passive:true});imageZoom.addEventListener("touchend",e=>{if(!touchStartX&&!touchStartY)return;const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)swipeZoomImage(dx<0?1:-1);touchStartX=0;touchStartY=0;},{passive:true});document.getElementById("imageZoomClose").addEventListener("click",closeImageZoom);document.getElementById("imageZoomPrev").addEventListener("click",()=>swipeZoomImage(-1));document.getElementById("imageZoomNext").addEventListener("click",()=>swipeZoomImage(1));imageZoom.addEventListener("click",e=>{if(e.target===imageZoom)closeImageZoom();});document.addEventListener("keydown",e=>{if(imageZoom.hidden)return;if(e.key==="Escape")closeImageZoom();if(e.key==="ArrowRight")swipeZoomImage(1);if(e.key==="ArrowLeft")swipeZoomImage(-1);});document.getElementById("stickyOrderButton").addEventListener("click",()=>{const target=document.querySelector(".customer-details");if(target){target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});}});
 applyLanguage();
 </script></body></html>
-
-/* Give the centered logo a little more breathing room on both sides */
-header.nav .logo{
-  padding:12px 28px!important;
-}
-@media(max-width:700px){
-  header.nav .logo{padding:10px 21px!important}
-}
-@media(max-width:360px){
-  header.nav .logo{padding:9px 18px!important}
-}
