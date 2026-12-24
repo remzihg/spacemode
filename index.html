@@ -849,7 +849,8 @@ let current="ar";let selectedColors=[];let selectedSize="L";const waNumber="2137
 function refreshProductGallery(){const black=document.getElementById("blackProductImage"),blue=document.getElementById("blueProductImage"),gallery=document.getElementById("productGallery");black.hidden=false;blue.hidden=false;black.classList.toggle("is-selected",selectedColors.includes("Noir"));blue.classList.toggle("is-selected",selectedColors.includes("Bleu"));gallery.querySelectorAll("[data-photo-frame]").forEach(frame=>frame.classList.toggle("is-selected",selectedColors.includes(frame.dataset.photoFrame)));gallery.classList.remove("single");}
 function getPricing(){
  const itemCount=selectedColors.length;
- const itemsTotal=itemCount===2?4600:2500;\n const discount=itemCount===2?400:0;
+ const itemsTotal=itemCount===2?4600:2500;
+ const discount=itemCount===2?400:0;
  const deliveryFee=deliveryType.value==="office"?400:500;
  const total=itemsTotal+deliveryFee;
  return {itemCount,itemsTotal,discount,deliveryFee,total};
