@@ -1082,7 +1082,7 @@ document.getElementById("orderProductLink").addEventListener("click",async e=>{
    headers:{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtcGF0b2dvdnRndG9qbWdnanFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzU3MDIsImV4cCI6MjExMzM1MTcwMn0.HCnpO1EtCrhslisrdqniAtcKZ1PydcNG85iOfDPRRxA"},
    body:JSON.stringify({
     phone,customerName,wilaya,wilayaCode:wilayaSelect.value,destination,deliveryType:deliveryType.value,
-    courierCommune:isOffice?String(selected?.dataset?.fr||"").split("—").pop().trim():destination,
+    courierCommune:String(selected?.dataset?.fr||"").split("—").pop().trim()||destination,
     officeAddress:isOffice?(selected?.dataset?.address||""):"",
     officePhone:isOffice?(selected?.dataset?.phone||""):"",
     colors:selectedColors,size:selectedSize,note:document.getElementById("orderNote").value.trim()
