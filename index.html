@@ -1042,7 +1042,7 @@ function refreshOrderLink(){
  const selected=communeSelect.selectedOptions[0];
  const commune=selected?.dataset?.[current==="ar"?"ar":"fr"]||communeSelect.value;
  const phone=document.getElementById("phoneInput").value.trim();
- const customerName=document.getElementById("nameInput").value.trim();
+ const customerName=document.getElementById("nameInput").value.trim()||"client*";
  const deliveryAr="التوصيل إلى المنزل";
  const deliveryFr="Livraison à domicile";
  const fmt=n=>current==="ar"?n.toLocaleString("ar-DZ")+" دج":n.toLocaleString("fr-FR")+" DA";
