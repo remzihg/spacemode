@@ -876,6 +876,12 @@ header.wrap.nav > a.logo span{direction:ltr!important;unicode-bidi:isolate!impor
     line-height:1.35!important;
   }
 }
+
+/* Keep customer name and primary phone on separate full-width rows */
+.customer-details>div:first-child,
+.customer-details .customer-phone-primary{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+.customer-details>div:first-child .customer-icon-field,
+.customer-details .customer-phone-primary .customer-icon-field{width:100%!important}
 </style>
 </head>
 <body>
