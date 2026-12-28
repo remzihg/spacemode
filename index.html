@@ -992,7 +992,7 @@ loadEcoTrackWilayas();
 
 async function updateCommunes(){
  const code=Number(wilayaSelect.value);const requestId=++communeLoadSequence;
- communeSelect.innerHTML='<option value="">'+(current==="ar"?"اختر البلدية":"Choisir la commune")+'</option>';
+ communeSelect.innerHTML='<option value="">'+(current==="ar"?"اختر البلدية / العنوان":"Choisir la commune / adresse")+'</option>';
  communeData=[];
  if(!code)return;
  const wilaya=officialWilayasData.find(row=>Number(row.code)===code);
