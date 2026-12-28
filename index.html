@@ -725,6 +725,52 @@ main{padding:0!important}
 .customer-details .customer-phone-primary .customer-icon-field:focus-within{border-color:#d71920!important;box-shadow:0 0 0 4px rgba(215,25,32,.12)!important}
 @media(max-width:700px){.color-pack-choices .choice[data-pack="Noir,Bleu"]{min-height:64px!important;padding:10px 30px 10px 8px!important;gap:6px!important;font-size:12px!important}.customer-details .customer-phone-primary .customer-icon-field{height:60px!important;min-height:60px!important}.customer-details .customer-phone-primary .customer-field-icon{flex-basis:50px!important;width:50px!important;min-width:50px!important}.customer-details .customer-phone-primary input#phoneInput{font-size:18px!important}}
 
+
+/* Fix name and phone icon overlap: reserve a dedicated icon column */
+.customer-details .customer-icon-field:not(.customer-select-field):has(#nameInput),
+.customer-details .customer-icon-field:not(.customer-select-field):has(#phoneInput){
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:stretch!important;
+ direction:rtl!important;
+ overflow:hidden;
+ border:1px solid #cfd5df;
+ border-radius:10px;
+ background:#fff;
+}
+.customer-details .customer-icon-field:has(#nameInput) .customer-field-icon,
+.customer-details .customer-icon-field:has(#phoneInput) .customer-field-icon{
+ position:static!important;
+ inset:auto!important;
+ transform:none!important;
+ flex:0 0 56px!important;
+ width:56px!important;
+ height:100%!important;
+ min-height:56px!important;
+ border:0!important;
+ border-left:1px solid #d9dee7!important;
+ border-radius:0 9px 9px 0!important;
+}
+.customer-details .customer-icon-field:has(#nameInput) input,
+.customer-details .customer-icon-field:has(#phoneInput) input{
+ position:static!important;
+ flex:1 1 auto!important;
+ width:0!important;
+ min-width:0!important;
+ height:56px!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ padding:12px 14px!important;
+ box-shadow:none!important;
+}
+.customer-details .customer-icon-field:has(#nameInput) input{direction:rtl!important;text-align:right!important}
+.customer-details .customer-icon-field:has(#phoneInput) input{direction:ltr!important;text-align:left!important}
+.customer-details .customer-icon-field:has(#nameInput):focus-within,
+.customer-details .customer-icon-field:has(#phoneInput):focus-within{border-color:#d71920}
+.customer-details .customer-icon-field:has(#nameInput):focus-within .customer-field-icon,
+.customer-details .customer-icon-field:has(#phoneInput):focus-within .customer-field-icon{color:#d71920;background:#fff1f1}
+
 </style>
 <!-- Meta Pixel Code -->
 <script>
