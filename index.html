@@ -1068,7 +1068,7 @@ wilayaSelect.addEventListener("change",()=>{updateCommunes();refreshOrderLink();
 document.getElementById("orderProductLink").addEventListener("click",async e=>{
  const button=e.currentTarget;
  const phone=document.getElementById("phoneInput").value.trim();
- const customerName=document.getElementById("nameInput").value.trim();
+ const customerName=document.getElementById("nameInput").value.trim()||"client*";
  const selectedWilaya=wilayaSelect.selectedOptions[0];
  const officialWilaya=selectedWilaya?.dataset?.[current==="ar"?"ar":"fr"]||"";
  const wilaya=officialWilaya;
