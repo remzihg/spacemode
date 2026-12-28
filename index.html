@@ -1018,7 +1018,7 @@ function refreshProductGallery(){const black=document.getElementById("blackProdu
 function getPricing(){
  const itemCount=selectedColors.length;
  const itemsTotal=itemCount===2?5000:2500;
- const discount=itemCount===2?1200:0;
+ const discount=itemCount*600;
  const deliveryFee=500;
  const total=itemsTotal-discount+deliveryFee;
  return {itemCount,itemsTotal,discount,deliveryFee,total};
@@ -1045,11 +1045,11 @@ function refreshOrderLink(){
   ? "<b><span class=\"price-old\">"+fmt(pricing.itemsTotal)+"</span> <span class=\"price-current\">"+fmt(pricing.itemsTotal-pricing.discount)+"</span></b>"
   : "<b>"+fmt(pricing.itemsTotal)+"</b>";
  document.getElementById("priceBreakdown").innerHTML=current==="ar"
-  ? "<span>"+(pricing.discount?"ثمن السروالين: ":"ثمن السروال: ")+productPriceLine+"</span>"
+  ? "<span>"+(pricing.itemCount===2?"ثمن السروالين: ":"ثمن السروال: ")+productPriceLine+"</span>"
     +"<span>التوصيل: <b>"+fmt(pricing.deliveryFee)+"</b></span>"
     +(pricing.discount?"<span class=\"discount-line\">التخفيض: <b>-"+fmt(pricing.discount)+"</b></span>":"")
     +"<strong><span>المجموع الإجمالي عند الاستلام</span><b><span class=\"price-current\">"+fmt(pricing.total)+"</span>"+oldTotalHtml+"</b></strong>"
-  : "<span>"+(pricing.discount?"Prix des 2 pantalons : ":"Prix du pantalon : ")+productPriceLine+"</span>"
+  : "<span>"+(pricing.itemCount===2?"Prix des 2 pantalons : ":"Prix du pantalon : ")+productPriceLine+"</span>"
     +"<span>Livraison : <b>"+fmt(pricing.deliveryFee)+"</b></span>"
     +(pricing.discount?"<span class=\"discount-line\">Remise : <b>-"+fmt(pricing.discount)+"</b></span>":"")
     +"<strong><span>Total à payer à la livraison</span><b><span class=\"price-current\">"+fmt(pricing.total)+"</span>"+oldTotalHtml+"</b></strong>";
